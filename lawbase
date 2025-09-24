@@ -1,0 +1,26 @@
+import psycopg2
+
+# подключение к PostgreSQL
+conn = psycopg2.connect(
+    dbname="твоё_имя_базы",
+    user="твой_юзер",
+    password="твой_пароль",
+    host="localhost",
+    port="5432"
+)
+
+cur = conn.cursor()
+
+# создаём таблицу
+cur.execute("""
+CREATE TABLE IF NOT EXISTS users (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    age INT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+)
+""")
+
+conn.commit()
+cur.close()
+conn.close()
